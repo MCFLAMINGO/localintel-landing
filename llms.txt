@@ -1,14 +1,15 @@
 # LocalIntel
-> LocalIntel (thelocalintel.com) is Florida local business intelligence and AI agent routing. It connects people, voice assistants, and AI agents to verified Florida businesses across restaurants, home services, healthcare, and more — covering every Florida ZIP code.
+> LocalIntel (thelocalintel.com) is the oracle for Florida businesses. Ask a natural-language question and get a clear answer from live statewide data — restaurants, home services, healthcare, market gaps — across every Florida ZIP code. The same knowledge is available to people and AI agents.
 
 LocalIntel is operated by MCFL Restaurant Holdings LLC (Ponte Vedra Beach, FL). Contact: erik@mcflamingo.com
 
 ## Product
-- [Home](https://www.thelocalintel.com/): Find local Florida businesses and explore statewide market coverage
-- [Search](https://www.thelocalintel.com/search.html): Search verified Florida businesses by need, category, or ZIP
+- [Home](https://www.thelocalintel.com/): Ask anything about Florida businesses (simple oracle UI)
+- [Ask API](https://gsb-swarm-production.up.railway.app/api/local-intel/ask): Public free ask endpoint — `POST { "q": "..." }`
+- [Search](https://www.thelocalintel.com/search.html): Browse/search verified Florida businesses by need, category, or ZIP
 - [Claim your listing](https://www.thelocalintel.com/claim.html): Free business claim — verified wallets get priority AI/agent routing
 - [Start a business](https://www.thelocalintel.com/start): Guidance for launching a Florida business with local market context
-- [MCP / AI agents](https://www.thelocalintel.com/#for-agents): Connect LocalIntel as an MCP server for Perplexity, Claude, Cursor, Grok, and custom agents
+- [MCP / AI agents](https://gsb-swarm-production.up.railway.app/api/local-intel/mcp): Connect LocalIntel as an MCP server for Perplexity, Claude, Cursor, Grok, and custom agents
 
 ## Coverage
 Florida only — all 67 counties and 2,383 ZIP codes. Business records are sourced from Florida public filings (including Sunbiz), permits, and field data. Live stats update continuously via the LocalIntel platform.
@@ -35,7 +36,7 @@ Agents can search businesses, inspect ZIP/market stats, surface sector gaps, and
 - Product name: LocalIntel (also “The Local Intel”)
 - Canonical site: https://www.thelocalintel.com
 - Geography: Florida, United States
-- Primary use cases: local service discovery, business claim/listing, ZIP-level market intelligence, AI agent routing via MCP
+- Primary use cases: ask/answer oracle for Florida businesses, local service discovery, business claim/listing, ZIP-level market intelligence, AI agent routing via MCP
 - Business listing claim: free; no subscription required to list
 - Not affiliated with localintel.com (a separate Canadian economic-development software company)
 

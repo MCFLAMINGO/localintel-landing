@@ -541,10 +541,13 @@
           if (!askRes.ok) throw new Error(data.message || data.error || 'Ask failed');
 
           let parsed = parsePayload(data);
+          const oracleReady = typeof data.answer === 'string' && !String(data.answer).trim().startsWith('{') && data.answer.length > 40;
           const weak =
-            !parsed.results.length ||
-            /^No data found/i.test(parsed.text || '') ||
-            (parsed.meta && parsed.meta.confidence === 0);
+            !oracleReady && (
+              !parsed.results.length ||
+              /^No data found/i.test(parsed.text || '') ||
+              (parsed.meta && parsed.meta.confidence === 0)
+            );
 
           if (weak) {
             const searchUrl = new URL(SEARCH_API);
@@ -580,6 +583,24 @@
       }
 
       function parsePayload(data) {
+        // New Florida oracle shape: plain markdown answer + businesses[]
+        if (data && typeof data.answer === 'string' && !data.answer.trim().startsWith('{')) {
+          const results = Array.isArray(data.businesses) ? data.businesses : [];
+          return {
+            text: data.answer,
+            results,
+            meta: {
+              zip: data.zip || null,
+              tool: data.tool_used || (data.deterministic ? 'oracle_cache' : 'oracle'),
+              confidence: data.data_confidence ?? null,
+              total: results.length || null,
+              industry: null,
+              deterministic: !!data.deterministic,
+              model: data.model || null,
+            },
+          };
+        }
+
         let root = data && data.answer;
         if (typeof root === 'string') {
           try { root = JSON.parse(root); } catch (_) { return { text: root, results: [] }; }
@@ -619,15 +640,20 @@
         const conf = formatConfidence(meta && meta.confidence);
         const shownTotal = flResults.length || (typeof meta?.total === 'number' ? meta.total : null);
         const metaBits = [
+          meta?.deterministic ? 'Saved answer' : null,
           meta?.zip ? `ZIP ${esc(meta.zip)}` : null,
           meta?.industry ? esc(String(meta.industry).replace(/_/g, ' ')) : null,
+          meta?.model ? esc(meta.model) : null,
           conf ? `${esc(conf)} confidence` : null,
-          typeof shownTotal === 'number' ? `${shownTotal} Florida match${shownTotal === 1 ? '' : 'es'}` : null,
+          typeof shownTotal === 'number' && shownTotal > 0 ? `${shownTotal} Florida match${shownTotal === 1 ? '' : 'es'}` : null,
         ].filter(Boolean);
 
         let bodyHtml = '';
         if (text && !/^No data found/i.test(text)) {
-          bodyHtml += `<p>${esc(text)}</p>`;
+          bodyHtml += String(text)
+            .split(/\n{2,}/)
+            .map((para) => `<p>${esc(para).replace(/\n/g, '<br>')}</p>`)
+            .join('');
         } else if (!flResults.length) {
           bodyHtml += `<p>No clear match yet for “${esc(q)}”. Try adding a Florida city or ZIP — for example “plumbers in 32082”.</p>`;
         } else {

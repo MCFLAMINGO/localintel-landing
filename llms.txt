@@ -5,7 +5,7 @@ LocalIntel is operated by MCFL Restaurant Holdings LLC (Ponte Vedra Beach, FL). 
 
 ## Product
 - [Home](https://www.thelocalintel.com/): Ask anything about Florida businesses (simple oracle UI)
-- [Ask API](https://gsb-swarm-production.up.railway.app/api/local-intel/ask): Public free ask endpoint — `POST { "q": "..." }`
+- [Ask API](https://gsb-swarm-production.up.railway.app/api/local-intel/ask): Public Florida oracle — `POST { "q": "..." }`. First answer for a subject is collected; later identical subjects return the same deterministic answer (`deterministic: true`).
 - [Search](https://www.thelocalintel.com/search.html): Browse/search verified Florida businesses by need, category, or ZIP
 - [Claim your listing](https://www.thelocalintel.com/claim.html): Free business claim — verified wallets get priority AI/agent routing
 - [Start a business](https://www.thelocalintel.com/start): Guidance for launching a Florida business with local market context
